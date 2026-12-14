@@ -1,5 +1,6 @@
 """Karp job implementations."""
 
+import json
 import shlex
 
 from mink.core import exceptions, registry, utils
@@ -507,3 +508,37 @@ class KarpJob(BaseJob):
         karp_output = p.stdout.decode() if p.stdout else ""
         cache.set_lexicon_output_contents(self.id, [])
         return ", ".join([line for line in karp_output.split("\n") if line])
+
+
+class KarpDefaultJob:
+    """A default job item for running generic Karp commands like `karp-pipeline print-user-config-json-schema`."""
+
+    def __init__(self) -> None:
+        """Init default job by setting class variables."""
+        if not karp_settings.KARP_ENABLED:
+            raise exceptions.ConfigurationError("Karp is not enabled in the configuration")
+
+    @staticmethod
+    def get_karp_pipeline_user_config_schema(update_cache: bool = False) -> dict:
+        """JSON schema for the Karp pipeline user configuration."""
+        if not update_cache:
+            # Get from cache if available
+            cached_schema = cache.get_karp_pipeline_schema()
+            if cached_schema:
+                return cached_schema
+
+        p = storage.ssh_run(f"{karp_settings.KARP_COMMAND} print-user-config-json-schema")
+
+        if p.returncode != 0:
+            stdout = storage.command_error(p)
+            raise exceptions.JobError(f"Failed to run Karp: {stdout}")
+
+        stdout = p.stdout.decode() if p.stdout else ""
+        try:
+            json_data = json.loads(stdout.strip())
+        except json.JSONDecodeError as e:
+            raise exceptions.JobError("Failed to parse Karp output as JSON") from e
+
+        cache.set_karp_pipeline_schema(json_data)
+
+        return json_data

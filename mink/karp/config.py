@@ -10,6 +10,7 @@ class KarpSettings(BaseSettings):
     KARP_ENABLED: bool = True  # Whether Karp integration is enabled
     KARP_RES_INFO: str = "The lexicon resource type is used to store lexicons that can be processed with Karp."
 
+    KARP_CACHE_LIFETIME: int = 60 * 60 * 24 * 10  # How long to cache output from static Karp commands (in seconds)
     KARP_OUTPUT_CONTENTS_CACHE_LIFETIME: int = 60 * 60  # Cache time for per-lexicon output listings
 
     # Karp server settings

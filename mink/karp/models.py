@@ -129,3 +129,26 @@ class RemoveLexiconResponse(models.BaseResponse):
             ]
         }
     }
+
+
+class SchemaResponse(models.BaseResponse):
+    """Model for the /lexicon/karp-pipeline/get-user-config-schema response."""
+
+    karp_schema: dict = Field(
+        default={}, alias="schema", description="The JSON schema for the Karp pipeline user configuration"
+    )
+    model_config: ClassVar[ConfigDict] = {
+        "json_schema_extra": {
+            "examples": [
+                {
+                    "status": "success",
+                    "message": return_codes.LISTING_CONTENT.message,
+                    "return_code": return_codes.LISTING_CONTENT.code,
+                    "info": "Returning Karp pipeline user config schema",
+                    "schema": {
+                        "type": "object",
+                    },
+                }
+            ]
+        }
+    }

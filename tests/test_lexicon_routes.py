@@ -170,3 +170,13 @@ def test_processing_lexicons(lexicon_processed: str) -> None:
             json_data = check_resource_loop(resource_id=lexicon_processed, process_name=process_name, timeout=60)
             status = json_data.get("job", {}).get("status", {}).get(process_name)
             assert status == "done", f"{process_name} installation failed. Status: {status}"
+
+
+@pytest.mark.lexicon
+def test_get_karp_config() -> None:
+    """Test getting Karp config."""
+    response = call_route("GET", "/lexicon/karp-pipeline/get-user-config-schema", headers=HEADERS)
+    json_data = response.json()
+    assert json_data.get("return_code") == return_codes.LISTING_CONTENT.code, f"Getting Karp config failed: {json_data}"
+    schema = json_data.get("schema")
+    assert isinstance(schema, dict), "Karp config schema should be a dictionary"

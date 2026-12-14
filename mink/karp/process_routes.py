@@ -10,7 +10,8 @@ from mink.core import exceptions, models, registry, return_codes, route_utils, u
 from mink.core.logging import logger
 from mink.core.resource_specs import get_spec
 from mink.core.status import Status
-from mink.karp.jobs import KarpJob
+from mink.karp import models as karp_models
+from mink.karp.jobs import KarpDefaultJob, KarpJob
 from mink.karp.spec import LEXICON, ProcessName
 from mink.karp.storage import storage
 from mink.sb_auth import login
@@ -508,3 +509,46 @@ async def uninstall_karpred(auth_data: dict = Depends(AUTH_LEXICON_WRITE)) -> JS
         raise exceptions.MinkHTTPException(
             return_code=return_codes.FAILED_UNINSTALLING, info=f"Error when uninstalling from Karp's edit mode: {e}"
         ) from e
+
+
+@router.get(
+    "/karp-pipeline/get-user-config-schema",
+    operation_id="get-karp-pipeline-user-config-schema",
+    tags=["Documentation"],
+    response_model=karp_models.SchemaResponse,
+    responses={
+        status.HTTP_500_INTERNAL_SERVER_ERROR: {
+            "model": models.ErrorResponse500,
+            "content": {
+                "application/json": {
+                    "example": {
+                        "status": "error",
+                        "message": return_codes.FAILED_LISTING_CONTENT.message,
+                        "return_code": return_codes.FAILED_LISTING_CONTENT.code,
+                        "info": "BaseException",
+                    }
+                }
+            },
+        },
+    },
+)
+async def karp_pipeline_user_config_schema(update_cache: bool = False) -> JSONResponse:
+    """Get the JSON schema for Karp pipeline user configuration.
+
+    ### Example
+
+    ```bash
+    curl -X GET '{{host}}/lexicon/karp-pipeline/get-user-config-schema'
+    ```
+    """
+    try:
+        job = KarpDefaultJob()
+        schema = job.get_karp_pipeline_user_config_schema(update_cache=update_cache)
+    except Exception as e:
+        raise exceptions.MinkHTTPException(
+            return_code=return_codes.FAILED_LISTING_CONTENT,
+            info=f"Failed getting Karp pipeline user config schema: {e}",
+        ) from e
+    return utils.response(
+        return_code=return_codes.LISTING_CONTENT, info="Returning Karp pipeline user config schema", schema=schema
+    )
