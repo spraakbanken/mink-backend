@@ -66,9 +66,7 @@ class CheckInputResponse(models.BaseResponse):
 class SchemaResponse(models.BaseResponse):
     """Model for the /corpus/sparv/get-schema response."""
 
-    sparv_schema: dict = Field(
-        default={}, alias="schema", description="The JSON schema for the Sparv configuration format"
-    )
+    sparv_schema: dict = Field(default={}, description="The JSON schema for the Sparv configuration format")
     model_config: ClassVar[ConfigDict] = {
         "json_schema_extra": {
             "examples": [
@@ -77,7 +75,7 @@ class SchemaResponse(models.BaseResponse):
                     "message": return_codes.LISTING_CONTENT.message,
                     "return_code": return_codes.LISTING_CONTENT.code,
                     "info": "Returning Sparv config schema",
-                    "schema": {
+                    "sparv_schema": {
                         "type": "object",
                     },
                 }

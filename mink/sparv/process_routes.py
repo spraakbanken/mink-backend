@@ -225,7 +225,7 @@ async def abort_job(auth_data: dict = Depends(AUTH_CORPUS_WRITE)) -> JSONRespons
     },
 )
 async def clear_annotations(auth_data: dict = Depends(AUTH_CORPUS_WRITE)) -> JSONResponse:
-    """Remove all annotation files for the corpus from the Sparv server.
+    """Remove all annotation and export files for the corpus from the Sparv server.
 
     This action cannot be performed while a job is running.
 
