@@ -2,7 +2,7 @@
 
 import time
 
-from fastapi import APIRouter, Depends, Query, status
+from fastapi import APIRouter, Body, Depends, Query, status
 from fastapi.responses import FileResponse, JSONResponse
 
 import mink.sparv.models as sparv_models
@@ -39,10 +39,14 @@ router = APIRouter(tags=["Sparv Demo"], prefix="/demo/corpus")
     },
 )
 def run_sparv_demo(
-    text: str = Query(..., description="The text to be processed"),
+    text: str | None = Query(None, description="The text to be processed"),
     config: str | None = Query(None, description="The config file as plain text"),
+    body: sparv_models.DemoRequest | None = Body(None),
 ) -> JSONResponse:
     """Run a Sparv annotation job for the current input.
+
+    The input text and config can be supplied either as query parameters or in the request body. If both are supplied,
+    the query parameters take precedence.
 
     ### Example
 
@@ -50,8 +54,11 @@ def run_sparv_demo(
     curl -X POST --get '{{host}}/demo/corpus/run' --data-urlencode 'text=Detta är en text.'
     ```
     """
+    text = text if text is not None else (body.text if body else None)
+    text = text.strip() if text is not None else None
+    config = config if config is not None else (body.config if body else None)
+
     # Reject if input text is empty or only whitespace
-    text = text.strip()
     if not text:
         raise exceptions.MinkHTTPException(
             return_code=return_codes.VALIDATION_ERROR,

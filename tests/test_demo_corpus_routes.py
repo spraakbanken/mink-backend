@@ -40,6 +40,24 @@ def demo_corpus() -> typing.Generator[str, None, None]:
 
 
 @pytest.mark.demo_corpus
+def test_run_demo_corpus_with_body() -> None:
+    """Pass body text and config to demo job creation."""
+    config = """
+import:
+    importer: text_import:parse
+
+export:
+    annotations:
+        - <sentence>:misc.id
+        - <text>:misc.id as _id
+        - <token>:misc.head as _head
+"""
+    response = call_route("POST", "/demo/corpus/run", body={"text": f"  {INPUT_TEXT}  ", "config": config})
+    assert response.status_code == status.HTTP_200_OK
+    assert response.json()["return_code"] == return_codes.CHECKED_STATUS.code
+
+
+@pytest.mark.demo_corpus
 def test_get_demo_corpus_input(demo_corpus: str) -> None:
     """Test getting demo corpus input text and config."""
     response = call_route("GET", f"/demo/corpus/input/get/{demo_corpus}")

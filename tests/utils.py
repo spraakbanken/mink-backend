@@ -33,6 +33,7 @@ def call_route(
     path: str,
     *,
     query: str | None = None,
+    body: dict | None = None,
     status_code: int = status.HTTP_200_OK,
     headers: dict | None = None,
     files: list | None = None,
@@ -45,6 +46,7 @@ def call_route(
     Args:
         method (str): HTTP method to use (e.g., "GET", "POST", "PUT", "DELETE").
         path (str): Path of the route to call.
+        body (dict | None): Body to include in the request, if any.
         query (str | None): Query string to append to the path, if any.
         status_code (int): Expected status code of the response.
         headers (dict | None): Headers to include in the request.
@@ -63,7 +65,7 @@ def call_route(
         if log:
             log_request(method, path, query)
         try:
-            response = client.request(method, url, headers=headers, files=files)
+            response = client.request(method, url, headers=headers, files=files, json=body)
         except Exception as e:
             pytest.fail(f"Route {method} {path} raised exception: {e}")
         if log:

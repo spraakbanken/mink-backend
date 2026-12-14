@@ -3,7 +3,7 @@
 from typing import Any, ClassVar
 
 from fastapi import Query
-from pydantic import ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from mink.core import models, return_codes
 
@@ -353,6 +353,13 @@ class AnalysesResponse(models.BaseResponse):
             ]
         }
     }
+
+
+class DemoRequest(BaseModel):
+    """Model for the /demo/corpus/run request body."""
+
+    text: str | None = None
+    config: str | None = None
 
 
 class DefaultConfigResponse(models.BaseResponse):
