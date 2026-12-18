@@ -78,9 +78,10 @@ Before a corpus or lexicon can be processed, the user must upload a config file.
 to process the corpus or lexicon.
 
 When using Mink through the frontend, this step is usually handled automatically for corpora and lexicons, as the
-frontend generates a default config file. If you want to create a custom config file, please refer to the documentation
-for [Sparv corpus config files](https://spraakbanken.gu.se/sparv/user-manual/corpus-configuration/). Documentation for
-lexicon config files will be added in the future.
+frontend generates a config file based on the settings chosen by the user (or a default config if nothing is specified).
+If you want to create a   custom corpus config file, please refer to the documentation for [Sparv corpus config
+files](https://spraakbanken.gu.se/sparv/user-manual/corpus-configuration/). Documentation for lexicon config files will
+be added in the future.
 
 For metadata resources, the config file is the metadata YAML file itself. For more details about the structure and
 usage of metadata YAML files, see the [metadata repository](https://github.com/spraakbanken/metadata).
@@ -94,16 +95,16 @@ To upload a config file, use the `/<resource_type>/config/upload/<resource_id>` 
 
 #### Corpus Jobs
 
-When a corpus has both source files and a valid corpus config file, it can be processed with Sparv. This process
-enriches the source files with automatic annotations and generates various output formats (exports). To start
-processing, use the `/corpus/job/run/<resource_id>` route. If the [storage server](#server-setup) and [Sparv
-server](#server-setup) are separate, calling `/corpus/job/run/<resource_id>` will first synchronize the source files and
-the config file from the storage server to the Sparv server; otherwise, this step is skipped. Before running Sparv, Mink
-verifies that the `importer` specified in the config file matches the file extension of the source files (in case the
-config was uploaded first).
+When a corpus has both source files and a valid corpus config file, it can be processed with Sparv to enrich the source
+files with automatic annotations and generate various output formats (exports). To start processing, use the
+`/corpus/job/run/<resource_id>` route. If the [storage server](#server-setup) and [Sparv server](#server-setup) are
+separate, calling `/corpus/job/run/<resource_id>` will first synchronize the source files and the config file from the
+storage server to the Sparv server; otherwise, this step is skipped. Before running Sparv, Mink verifies that the
+`importer` specified in the config file matches the file extension of the source files (in case the config was uploaded
+first).
 
-The Sparv job is then added to the [job queue](#job-queue). Once all previous jobs in the queue have been processed, the
-[queue manager](#queue-manager) will automatically run this job, and Sparv will process the corpus.
+The Sparv job is then added to the [job queue](#job-queue). Once a queue slot becomes available, the [queue
+manager](#queue-manager) will automatically run this job, and Sparv will process the corpus.
 
 #### Lexicon Jobs
 
@@ -132,8 +133,8 @@ choose to download all available exports, or select specific subdirectories or f
 
 #### Corpus Installations
 
-In Mink a user can install their corpus in the corpus search tools Korp or Strix (or both). This is accomplished using
-the `/corpus/korp/install/<resource_id>` and `/corpus/strix/install/<resource_id>` routes. Installation is performed by
+In Mink a user can install their corpus in the corpus search tools Korp and Strix. This is accomplished using the
+`/corpus/korp/install/<resource_id>` and `/corpus/strix/install/<resource_id>` routes. Installation is performed by
 Sparv, and the installation job is added to the job queue in the same way as annotation jobs.
 
 After a successful installation, users can log in to Korp or Strix and search their own corpora as usual. Installations
@@ -150,7 +151,7 @@ Installations are private, meaning only the logged-in user who owns the installe
 
 ## Sparv Demo Mode
 
-Sparv demo mode provides anonymous, short-lived corpus processing for clients that need to annotate a small piece of
+The Sparv demo mode provides anonymous, short-lived corpus processing for users who want to annotate a small piece of
 text without creating a normal Mink resource or signing in through SB Auth. Demo corpora use the regular job queue and
 Sparv processing infrastructure, but have deterministic IDs, a synthetic anonymous owner, restricted exports, and an
 expiry time.
