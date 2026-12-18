@@ -33,13 +33,15 @@ class KarpSettings(BaseSettings):
     # Glob patterns for output files that will be excluded from listings and downloads
     KARP_OUTPUT_BLACKLIST: list[str] = Field(
         default_factory=lambda: [
-            "schema",
-            "schema/*",
-            "**/*.yaml",
-            "generate_categorical_values",
+            "export/*.jsonl",
+            "datatransform/*",
             "generate_categorical_values/*",
-            "**/schema.pickle",
-            "*.flatter.jsonl",
+            "karp_red/*",
+            "karps/*",
+            "mink/*",
+            "sbxmetadata/*",
+            "sbxrepo/*",
+            "schema/*",
         ]
     )
 

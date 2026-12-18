@@ -67,7 +67,8 @@ class SparvSettings(BaseSettings):
             "xml_export:pretty",
             "text_export:plain_text",
             "csv_export:csv",
-            "stats_export:freq_list",
+            "stats_export:sbx_freq_list",
+            "conll_export:conllu",
         ]
     )
     # Glob patterns for exports that will be excluded from listings and downloads
@@ -84,6 +85,7 @@ class SparvSettings(BaseSettings):
             "korp:install_timespan",
             "korp:install_config",
             "korp:install_lemgrams",
+            "korp:install_wordpicture",
         ]
     )
     # Default Korp uninstall targets
@@ -93,6 +95,7 @@ class SparvSettings(BaseSettings):
             "korp:uninstall_timespan",
             "korp:uninstall_config",
             "korp:uninstall_lemgrams",
+            "korp:uninstall_wordpicture",
         ]
     )
     # Default Strix install targets to create
