@@ -5,7 +5,7 @@ hide:
 ---
 # Mink Backend Documentation
 
-Mink is [Språkbanken Text](https://spraakbanken.gu.se/)'s data platform, allowing users to upload corpus data, annotate
+Mink is [Språkbanken](https://sprakbanken.se/en)'s data platform, allowing users to upload corpus data, annotate
 it with [Sparv](https://spraakbanken.gu.se/sparv), and view or search it in [Korp](https://spraakbanken.gu.se/korp) and
 [Strix](https://spraakbanken.gu.se/strix).
 

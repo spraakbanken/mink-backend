@@ -1,13 +1,13 @@
 # Mink Backend – Developer's Guide
 
-Mink is [Språkbanken Text](https://spraakbanken.gu.se/)'s data platform, enabling users to:
+Mink is [Språkbanken](https://sprakbanken.se/en)'s data platform, enabling users to:
 
 - upload corpus data, annotate it with [Sparv](https://spraakbanken.gu.se/sparv), and view or search it in
 [Korp](https://spraakbanken.gu.se/korp) and [Strix](https://spraakbanken.gu.se/strix).
 - upload lexicon data and view it in [Karp's search mode](https://spraakbanken.gu.se/karp) or in [Karp's edit
   mode](https://spraakbanken.gu.se/karp-red).
-- manage metadata resources that are used to generate [Språkbanken Text's resources
-  page](https://spraakbanken.gu.se/en/resources).
+- manage metadata resources that are used to generate [Språkbanken's resources
+  page](https://sprakbanken.se/en/resources).
 
 This project is a [FastAPI](https://fastapi.tiangolo.com/) application supporting the [Mink
 frontend](https://spraakbanken.gu.se/mink). It provides endpoints for managing resources, uploading files, running
@@ -44,10 +44,10 @@ types currently supported are:
 - **Lexicon** (`/lexicon` routes): A collection of entries that can be processed with the Karp pipeline to generate
   annotations and exports. Lexicon resources require source files in JSONL format and a config file.
 - **Metadata** (`/metadata` routes): A YAML file containing descriptive information about a corpus, lexicon, analysis,
-  or collection. Metadata resources are used to generate [Språkbanken Text's resources
-  page](https://spraakbanken.gu.se/en/resources) and do not require source files. A Metadata "config file" is the
-  metadata YAML file itself. Metadata resources cannot be processed and support for this resource type is currently
-  limited. In future versions we hope to add support for installing metadata resources on the resources page.
+  or collection. Metadata resources are used to generate [Språkbanken's resources
+  page](https://sprakbanken.se/en/resources) and do not require source files. A Metadata "config file" is the metadata
+  YAML file itself. Metadata resources cannot be processed and support for this resource type is currently limited. In
+  future versions we hope to add support for installing metadata resources on the resources page.
 
 ## Workflow for Mink Users
 
@@ -236,7 +236,7 @@ The main demo settings are:
 ## Authentication and Authorization
 
 Mink relies on [SB Auth](https://github.com/spraakbanken/sb-auth), a Django-based authentication and authorization
-service developed by Språkbanken Text, to secure access to resources.
+service developed by Språkbanken, to secure access to resources.
 
 ### Authentication
 
